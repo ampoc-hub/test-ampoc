@@ -32,10 +32,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Add Awesome Copilot plugin marketplace
-        run: gh copilot plugin marketplace add github/awesome-copilot
-
-      - name: Install Third-party plugin
+      - name: Install awesome-this plugin
         run: gh copilot plugin install automate-this@awesome-copilot
 
       - name: Verify installed plugins
