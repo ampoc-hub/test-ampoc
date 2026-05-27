@@ -1,0 +1,43 @@
+# For more information on customizing the Copilot coding agent environment, see:
+# https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment
+
+name: "GitHub Copilot Environment Setup"
+
+# This workflow validates the Copilot coding agent environment configuration and Artifactory access
+# It can be triggered manually or runs automatically when the workflow file is modified
+on:
+  workflow_dispatch:  # Allows manual triggering from GitHub Actions UI
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # IMPORTANT: The job name MUST be 'copilot-setup-steps' - DO NOT change this
+  # GitHub Copilot relies on this specific job name for environment validation
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    
+    # Uses the 'copilot' environment which contains all required secrets
+    # Secrets are configured automatically during the setup process
+    environment: copilot
+    
+    permissions:
+      contents: read  # Read-only access to repository contents
+      
+    steps:
+      # Step 1: Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Add Awesome Copilot plugin marketplace
+        run: gh copilot plugin marketplace add github/awesome-copilot
+
+      - name: Install Third-party plugin
+        run: gh copilot plugin install automate-this@awesome-copilot
+
+      - name: Verify installed plugins
+        run: gh copilot plugin list
+      
